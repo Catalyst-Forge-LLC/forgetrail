@@ -473,6 +473,14 @@ _Use when DOCX or PDF resume import runs an LLM “map to skeleton” step befor
 - [ ] Query credentials and provider payloads never reach public loaders, browser bundles, logs or exported summaries.
 - [ ] Non-admin and delegated non-admin access cannot read operator metrics or execute actions. Agent access follows the same contract.
 - [ ] AI briefing, if present, cites its snapshot, handles missing sources and cannot execute suggested remediation.
+- [ ] Fail one sub-feed while its source summary succeeds (for example, payment totals versus subscriptions). UI, exported JSON and AI facts preserve independent availability; unavailable is not zero or an empty list.
+- [ ] Fail/truncate the internal-account exclusion and cap a provider scan before cohort filtering. Mark potentially inflated counts and incomplete empty results; do not assert no customer activity.
+- [ ] Exercise a row cap not divisible by page size, duplicate/moving pages and a timeout after successful pages. Offsets remain fixed and any retained partial data is labeled.
+- [ ] Test UTC zone-less timestamps, inclusive/exclusive boundaries and provider timestamp precision; rolling calendar buckets are labeled partial. Heartbeats and retained current state do not inherit an unrelated date filter.
+- [ ] Fail a refresh just before maximum stale age and read again just after it. Cache TTL cannot extend the stale limit; changing window/cohort cannot reuse the previous scope. Client timeout allows the server read budget.
+- [ ] Inject unexpected personal fields into nested source fixtures: aggregate exports and AI input omit them while preserving availability. Unauthorized requests trigger no provider/database reporting reads.
+- [ ] Inspect two server processes: per-process caches/rate limits are labeled honestly. Retention cleanup and instrumentation start dates do not imply complete historical coverage.
+- [ ] Where authorized provider read access exists, execute the exact bounded reporting query and record its status. Synthetic fixtures and upstream SQL documentation do not prove a vendor dialect accepts the function signatures.
 
 ## 14. Billing, metering and asynchronous recovery (if applicable)
 

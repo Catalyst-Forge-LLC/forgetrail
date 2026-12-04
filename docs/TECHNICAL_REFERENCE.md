@@ -189,6 +189,10 @@ _[Same structure as above]_
 
 > 💡 **Lesson learned:** Configuration, connectivity, authorization and successful user work are different evidence levels. A failed read-only probe may reflect a restricted key; a healthy API does not prove browser collection or scheduled execution. Retain unknown, stale and partial states rather than manufacturing zeroes or an all-green aggregate.
 
+Document the source envelope and each independently failing feed: status, observation time, window, cohort, coverage and typed data. Agent exports and optional briefs use an explicit nested aggregate allowlist, not the privileged UI record shape. Authorize before provider/cache access. Record pagination offsets/caps, total deadlines, stale-age clamping and per-process limits; [OPERATIONS.md](OPERATIONS.md#partial-feeds-and-bounded-reads) owns the detailed operating contract.
+
+> 💡 **Lesson learned:** A failed internal-account lookup can inflate customer traffic even when the analytics read succeeds. "Partial" does not universally mean "lower bound." Keep incomplete exclusions and unknown sub-feeds visible in headline cards, empty states and machine-readable summaries.
+
 ### [Durable onboarding, drafts and navigation (optional)]
 
 [Classify state: account milestones and unfinished setup on the user record; domain drafts on their record; shareable view state in the URL; device chrome and ephemeral caches in browser storage. Document migration, account switching, save acknowledgement, safe return URLs and conflict handling.]

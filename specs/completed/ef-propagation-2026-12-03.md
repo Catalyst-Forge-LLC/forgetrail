@@ -64,6 +64,25 @@ Read the existing ForgeTrail templates before adding guidance. SSRF defenses, pr
 
 ## Limits and next checkpoint
 
-This pass does not repair or claim to regenerate EF's historical product journal. Git and the revision above are the reliable checkpoint. The new dashboard work follows this prerequisite and must itself be propagated when complete.
+This pass does not repair or claim to regenerate EF's historical product journal. Git and the revision above are the reliable checkpoint. Dashboard implementation lessons from EF commit `ddeff10b` are recorded below. Production verification remains a separate checkpoint.
 
 Existing companion-tool and suite-cohesion P2 follow-ups remain open in their specs. This pass does not mark them complete. External API credentials, deployed cron execution, delivery, billing and analytics ingestion require evidence from the running product; templates cannot establish those facts. Publication and site deployment remain separate operator actions.
+
+## Dashboard implementation follow-through (2026-12-04)
+
+**Source:** EF dashboard commit `ddeff10b`, completed and verified locally on 2026-12-04; no production deployment is implied. **ForgeTrail prerequisite:** `6376641`. This addendum captures verified implementation findings without reopening or duplicating the 367-commit audit above.
+
+| Finding observed during implementation | Propagation destination |
+| --- | --- |
+| A source summary can succeed while a detail feed fails; empty arrays otherwise imply zero | OPERATIONS partial-feed contract; TECHNICAL_REFERENCE dashboard home; TEST_PLAN independent-feed scenario |
+| Missing internal exclusions can overcount traffic; provider caps may precede product filtering | OPERATIONS metric dictionary and partial empty-state guidance; TEST_PLAN cohort/cap fixtures |
+| Changing the final page size shifts page-number offsets; duplicate/moving rows need partial coverage | OPERATIONS bounded-read rules; TEST_PLAN non-round cap and interrupted pagination |
+| A fresh cache TTL could extend stale data beyond its promised maximum age | OPERATIONS observation-based expiry clamp and client/server deadline contract; TEST_PLAN boundary case |
+| Top-event lists omit rare failures/freshest events; UTC, heartbeat and retained-state windows differ | OPERATIONS dedicated evidence reads and temporal/retention definitions; TEST_PLAN boundary checks |
+| Removing known PII after object spreads leaks future nested fields into AI/export | OPERATIONS explicit aggregate projection; TECHNICAL_REFERENCE endpoint contract; TEST_PLAN unexpected-field fixture |
+| Signed-in authorization must precede providers/cache; process-local limits do not span deployment slots | OPERATIONS agent access and process scope; TEST_PLAN unauthorized-read and multi-process checks |
+| PostHog rejected the upstream two-argument toDate signature; explicit timezone conversion inside the supported one-argument call passed | OPERATIONS dialect verification; TEST_PLAN exact provider read scenario |
+
+Source validation at this checkpoint: EF's ignored `temp/dashboard-sources-fixtures.mjs` passed 212 synthetic assertions covering UTC/cohorts, PB pagination, PostHog normalization/partial failures, Stripe mapping/currency/time isolation, cache age/scope and admin authorization. Focused ESLint passed for the six owned adapters/API files. These synthetic checks establish local contract behavior and do not establish production delivery. A separate parent-agent read-only check found the PostHog daily-query dialect mismatch; the corrected exact query returned HTTP 200. Stripe Charges and Subscriptions reads also succeeded. These observations do not establish browser event ingestion, payment execution or webhook delivery. The full EF `pnpm verify` passed, alongside 38 local HTTP checks, 17 aggregate/privacy boundary cases and desktop/mobile/keyboard browser inspection. The corrected full PostHog adapter and live Stripe reporting reads returned ready. Browser download confirmation was interrupted; export HTTP and cancellation checks passed. Exact evidence and limits are in EF's `specs/completed/admin-dashboard.md` at the source revision above.
+
+ForgeTrail verification: 13/13 existing installation/tracking tests passed; `pnpm run pack:check` passed for CLI 0.5.22 and MCP 0.4.4 including the MCP TypeScript build. New local links and anchors resolve; unchanged lines retain their exact mixed endings. Whitespace verification uses `git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check` because the repository already mixes CRLF and LF. The package gate retains its existing Node shell-option deprecation warning. Lite's existing minimum contract remains unchanged; this detail extends its optional full-method feature homes within the already prepared, unpublished CLI content version. No publication, deployment or new registry claim is made.

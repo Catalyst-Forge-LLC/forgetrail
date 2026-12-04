@@ -19,6 +19,7 @@ After each run of **`prompts/propagate-to-forgetrail.md`**, append a row to the 
 
 | Date (ISO) | Summary |
 |------------|---------|
+| 2026-12-04 | **Dashboard implementation lessons:** independent sub-feed availability, honest cohort uncertainty, exact pagination/stale-age limits and explicit aggregate projections for AI/agents. Extend existing operations and verification homes; local content only. |
 | 2026-12-03 | **EF production catch-up + Lite v2.3.0:** permission-aware operations, metric provenance, durable recovery, isolated billing and verified scheduling. Refresh source-specific propagation and release guidance; CLI 0.5.22 prepared, not published. |
 | 2026-10-06 | **npm release contracts + FORGETRAIL_LITE v2.2.4:** record the actual public package root, version/build/README sources and release path. Verify LocalHelm status/Publish against that target; generated packages behind private harnesses need verified support or an explicit manual release path. Packed changes require a new npm version; quiet rows, site Ship and personal installs do not establish registry freshness. Not published. |
 | 2026-10-06 | **FilePress Ship setup + FORGETRAIL_LITE v2.2.3:** Phase 2, Lite, MCP companion recipes and deployment template require site build/upload plus root delegation for nested sites. Record explicit hosting targets, preserve existing app commands, verify installation/discovery, and keep unresolved hosting pending. Preparing scripts does not provision or deploy. Not published. |
@@ -391,3 +392,15 @@ Reusable whole-app UX audit, generalized from an Exec Foundry pass that produced
 Source: Exec Foundry through `a47ba2b6`; 367 commits reviewed by family from July 1. [Coverage and verification](specs/completed/ef-propagation-2026-12-03.md). The stale journal was supplemented by Git, specs and current implementation.
 
 New optional OPERATIONS template plus feature homes, tests, quality/design/deployment guidance and Lite §7.3 carry production lessons without copying application-specific taxonomies. Health is evidence with a timestamp and scope, not a boolean inferred from configuration. Recovery preserves durable intent and billing boundaries. RESUME/NPM and propagation instructions now distinguish reviewed, implemented, verified and published state.
+
+## Detail: 2026-12-04 — Dashboard implementation lessons
+
+Follow-through from locally verified EF dashboard commit `ddeff10b`, after the prerequisite ForgeTrail catch-up commit `6376641`. See the [audit addendum](specs/completed/ef-propagation-2026-12-03.md#dashboard-implementation-follow-through-2026-12-04) for evidence and checkpoint limits.
+
+- `docs/OPERATIONS.md` adds concrete per-feed availability, incomplete-cohort/empty-result rules, fixed pagination offsets, observation-based stale expiry, temporal/retention boundaries and per-process limit semantics.
+- The existing dashboard home in `docs/TECHNICAL_REFERENCE.md` specifies signed-in authorization before source access and an explicit nested aggregate projection for AI/export. New source fields cannot silently broaden the payload.
+- `docs/TEST_PLAN.md` gains focused failure, boundary and exact provider-dialect scenarios; RESUME/TODO retain the working-tree checkpoint without implying a completed EF release. Synthetic and actual read-only provider evidence are recorded separately.
+
+Verification: 13 existing tests and the package gate/MCP build passed. New local links/anchors resolve, and unchanged lines preserve their original mixed line endings.
+
+This is additional unpublished content for the prepared CLI version, with no Lite version change, registry publication or deployment.
