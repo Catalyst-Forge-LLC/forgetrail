@@ -1,6 +1,6 @@
 # ForgeTrail Lite — portable kickoff for any agentic chat
 
-> **ForgeTrail Lite v2.2.4**
+> **ForgeTrail Lite v2.3.0**
 > © Catalyst Forge, LLC — [www.catalystforge.com](https://www.catalystforge.com)
 > Part of the **ForgeTrail** open-source methodology ([Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) in the upstream ForgeTrail repo).
 >
@@ -10,7 +10,7 @@ A single self-contained file for starting a new project in **any** agent: Cursor
 
 **System of record:** Phase, decisions, lessons, and sessions live in `appledger/` (`profiles/forgetrail.yaml` and records). `.forgetrail/` is the protocol, rules, and hooks.
 
-> **Maintainers:** Optional onboarding blocks in **§4.3**, **§4.4**, and **§7.1** are intentionally duplicated in root **`README.md`** and **`WORKFLOW.md`**. When you edit one, sync the others (see **`update-log.md`** — FORGETRAIL_LITE release checklist, item 3).
+> **Maintainers:** Keep corresponding WORKFLOW and public entry-point descriptions consistent when guidance changes. The README links detailed recipes rather than duplicating every optional block. See the Lite release checklist in `update-log.md`.
 
 > **Audience:** agent-first, but skim-friendly for humans. If you are the human, read §1–§3 then hand the rest to your agent. If you are the agent, read it all once, then follow §4 step by step.
 
@@ -830,6 +830,20 @@ Full ForgeTrail expands this under **`docs/TECHNICAL_REFERENCE.md`** (*URL impor
 
 ---
 
+### 7.3 Production operations and recovery (when the product goes live)
+
+Keep a small service inventory: capability, environment, config names, scope, safe check, freshness and recovery. A green badge must state what it proves. Missing config, denied probe permission, rate limiting, stale data and failed user work are different states. Use read-only checks by default; email/model/payment tests require explicit actions.
+
+For paid or long work, define operation IDs, budgets, cancellation versus background completion, idempotency and uncertain-result reconciliation. Shared limits must work across processes. A lost response must not silently consume another allowance on retry.
+
+Persist promised milestones and unfinished drafts with their owner; keep device chrome local. Protect newer edits from delayed replies and conflicting tabs. Verify mobile first paint and the final line above sticky actions, not only a scrolled screenshot.
+
+Keep billing test/live credentials, prices, objects, webhooks and caches isolated. Never fall back from missing test settings to live. Verify actual browser analytics after DNS/CSP changes, and real scheduler execution after configuration. Unknown metrics stay unknown; source, time window and freshness travel with the value.
+
+Full-method projects can adopt `docs/OPERATIONS.md` as the operational record. Lite-only projects can keep this inventory and its verification evidence in existing context/deployment notes. Record reusable findings in the ledger and propagate them upstream.
+
+---
+
 ## 8. Agent rules (non-negotiable in Lite)
 
 1. **Pause at phase transitions.** Declare exit criteria are met, **wait for user approval**, then update the profile phase in `appledger/profiles/forgetrail.yaml`.
@@ -962,7 +976,7 @@ Save this as `.forgetrail/AGENTS.md` so agents that auto-load it (Codex, Cursor,
 
 ```markdown
 <!--
-  Agent protocol based on ForgeTrail Lite v2.2.4.
+  Agent protocol based on ForgeTrail Lite v2.3.0.
   © Catalyst Forge, LLC — www.catalystforge.com
   Licensed under Apache License 2.0 (upstream ForgeTrail repo).
 -->
@@ -1138,4 +1152,4 @@ ForgeTrail Lite covers the shape of a project. The full **ForgeTrail MCP server*
 
 ---
 
-**ForgeTrail Lite v2.2.4** · © Catalyst Forge, LLC · [www.catalystforge.com](https://www.catalystforge.com) · [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+**ForgeTrail Lite v2.3.0** · © Catalyst Forge, LLC · [www.catalystforge.com](https://www.catalystforge.com) · [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)

@@ -180,3 +180,16 @@ _Run through this list periodically, especially before releases._
 > 💡 **Lesson learned:** **Audit for fetch/polling resilience as a class, not one-off.** After discovering that bulk import triggered a 429 request storm (N concurrent polling intervals × rate-limited API = frozen UI + cascading `TypeError`s from error objects assigned to array state), a systematic sweep of every `setInterval`-based polling loop and every `fetch` → `.json()` call site revealed the same anti-pattern in 6+ files: no `res.ok` guard, no 429-specific backoff, no timer cleanup on destroy. Treat these as a **category** during code review — anywhere `setInterval` + `fetch` appear together, verify the three guards (response check, backoff, lifecycle cleanup). Bulk operations are the stress test: if single-item import works fine, try 20+ items and watch the console for 429 cascades.
 >
 > 📝 **Example:** A skip-tick backoff pattern for `setInterval` polling: declare `let skipTicks = 0` outside the interval callback; on 429, set `skipTicks = Math.min((skipTicks || 1) * 2, maxSkip)`; at the start of each tick, if `skipTicks > 0`, decrement and return. This provides exponential backoff within the existing interval without replacing it with `setTimeout` chains.
+
+### Operational integrity review
+
+- [ ] Every metered operation has a bounded budget and defined cancellation/background/reconciliation behavior.
+- [ ] Replay protection and quota allocation work across processes; failed claims have an explicit recovery path.
+- [ ] Provider checks distinguish missing config, insufficient scope, invalid credentials and real capability failure.
+- [ ] Dashboard aggregates retain source/window/freshness and unknown states; no unlimited reads or arbitrary query endpoints.
+- [ ] Billing mode is server-owned; webhook signature, object mode and user ownership precede writes.
+- [ ] Draft writes protect revision/account/record identity; stale callbacks cannot overwrite newer content.
+- [ ] Operator actions are authorized, auditable and separate from passive refresh. Secrets and private source payloads stay server-side.
+- [ ] DNS, CSP, scheduler and runtime-env changes have a post-deploy verification step that exercises the affected capability.
+
+> 💡 **Lesson learned:** Correct helpers do not prove correct call sites. Exercise rejected, duplicate, concurrent and late-result branches through their real boundary. Separate local fixture evidence from live provider verification and production rollout.

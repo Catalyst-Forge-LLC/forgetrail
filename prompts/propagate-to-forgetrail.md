@@ -15,6 +15,16 @@ Use this when the source project is **small** (no product journal, minimal doc s
 
 Harvest mode replaces the Discovery scan and Journal-driven sections for these projects; everything from Step 2 onward applies unchanged.
 
+### Evidence window and freshness (catch-up passes)
+
+Record the source repository, start/end revisions or date range, latest journal date, and the last source-specific propagation checkpoint. A methodology change from another project is not evidence this source was reviewed. If the journal is stale, use Git subjects/paths, current specs, implementation and ledger evidence to fill the entire gap; do not silently review only the last few days.
+
+Classify each substantive family as propagated, already covered, app-specific, or deferred with a concrete reason. Retain a compact source-to-template coverage table and identify any unreviewed interval. Distinguish historical audit findings from current code, proposed specs from implemented behavior, and implementation from live verification. Generalized recommendations may go beyond the source app, but must be labeled guidance rather than shipped facts.
+
+Verify every source path before reading. Current apps may keep `CONTEXT_PROMPT.md` and backlog under `docs/internal/`, consolidate launch files, or use a ledger instead of a journal. Retired `workflow_tracking.json` is historical input only; do not recreate it. Canonical methodology content is at repository-root `content/`, not `mcp-server/content/`.
+
+A live-product pass should include service health and probe permissions, analytics DNS/CSP/ingestion, scheduled execution, billing environments, durable drafts, metered retries, attribution and mobile first paint. Update both feature documentation and manual verification, plus Lite §7.3 when the minimum operating contract changes.
+
 ### What “propagation” means (read this first)
 
 Propagation is **two parallel deliverables**. Skipping either one is an **incomplete** pass:
@@ -33,7 +43,7 @@ Your app's **`docs/PRODUCT_JOURNAL.md`** is a primary backlog for **ForgeTrail f
 
 When you run a **periodic** propagation (catch-up after a sprint, or anytime **Added** / **Improved** work piled up):
 
-1. **Pick a time window** — e.g. **last 10–14 calendar days** of journal sections, **and/or** every journal date **after** the latest **propagation** entry in **`update-log.md`** (if dated).
+1. **Pick a time window** — from the last **source-specific** checkpoint through the current source revision. Check journal freshness first; use Git/specs/implementation to cover any gap. A short recent window is sufficient only when the prior checkpoint establishes coverage.
 2. **Walk every bullet** tagged **Added**, **Improved**, or **Fixed** when that fix **changes behavior, data, or contracts** (not typo-only). **Improved** often means **new routes, merge rules, or persistence** — it needs a **TECH_REF / TEST_PLAN** home, not only a lesson.
 3. **For each substantive bullet, run Step 3 twice:** (A) **Feature memory** — add or extend a **`### [Capability]`** in **`TECHNICAL_REFERENCE.md`**, **`TEST_PLAN.md`**, or brand/design docs. (B) **Pattern memory** — **`CONTEXT_PROMPT.md`**, **`CODE_QUALITY.md`**, etc.
 4. **Dedupe** with grep on ForgeTrail; extend existing subsections when keywords already exist.
@@ -56,6 +66,7 @@ When you run a **periodic** propagation (catch-up after a sprint, or anytime **A
 - `docs/DESIGN_SYSTEM.md`
 - `docs/SPEC_UI_CHROME_NAV_TEMPLATE.md` (optional; copy/fill when nav chrome rules solidify — propagate lessons into templates, not verbatim)
 - `docs/DEPLOYMENT.md`
+- `docs/OPERATIONS.md`
 - `docs/TEST_PLAN.md`
 - `docs/AUTOMATED_TESTING.md` (optional: Vitest / API / Playwright strategy — pairs with **TEST_PLAN**)
 - `docs/DEV_ESTIMATE.md`
@@ -90,7 +101,7 @@ Run after meaningful implementation work **and** after substantive **documentati
 | **PocketBase bootstrap / non-technical local dev** (hardcoded PB semver pain, command-dump onboarding, need setup/run/status launchers) | **`FORGETRAIL_LITE.md`** §4.2.2, §4.5–§4.6; **`ONE_CLICK_DEV_SETUP.md`**, **`FORGETRAIL_PROGRESS.md`**, **`scripts/setup-pocketbase.mjs`**, **`scripts/forgetrail-dev-launcher.mjs`**, **`SCAFFOLD_INSTALL.json`**; **`POCKETBASE_SCHEMA_SCRIPT.md`**, **`DEV_AUTOMATION_SCRIPTS.md`**, **`NEW_PROJECT_BOOTSTRAP.md`** |
 | **Isolated service health checks / local Ollama** (test PB without app; install Ollama + VRAM model + completion test; avoid thinking models by default) | **`SYSTEM_HEALTH_CHECKS.md`**, **`FORGETRAIL_LITE.md`** §4.7–§4.8; **`scripts/test-pocketbase.mjs`**, **`scripts/setup-ollama.mjs`**, **`scripts/test-ollama.mjs`**, **`SCAFFOLD_INSTALL.json`** `systemHealthChecks` |
 | **URL / listing import pipeline** (fetch + HTML parse, refresh-from-source, optional LLM-assisted recover when selectors drift) | `docs/TECHNICAL_REFERENCE.md` (*URL import* — paywalls, **markup drift / optional recover**); `docs/CONTEXT_PROMPT.md`; `docs/TEST_PLAN.md` §2a; **`content/FORGETRAIL_LITE.md` §7.2**; partial spec stub under **`specs/partial/`** when shipped behavior needs follow-up. |
-| **A week+ of shipping without running this prompt** | Use **Journal-driven propagation**: sweep **`docs/PRODUCT_JOURNAL.md`** (e.g. last 10–14 days) so **Added** / **Improved** items get **`TECHNICAL_REFERENCE` / `TEST_PLAN`** stubs, not only **CONTEXT_PROMPT** lessons. |
+| **A week+ of shipping without running this prompt** | Use **Journal-driven propagation**: check journal freshness and sweep the full source-specific gap using **`docs/PRODUCT_JOURNAL.md`**, Git and current specs so **Added** / **Improved** items get **`TECHNICAL_REFERENCE` / `TEST_PLAN`** stubs, not only **CONTEXT_PROMPT** lessons. |
 | **Project wrap — the source project is finished, delivered, or shelved** | Run **Harvest mode** (top of this prompt) as part of the wrap protocol (**WORKFLOW.md §1e**): sweep appledger lesson records and decision records before the project goes quiet. Small projects count. |
 | **CI/CD, Node/`engines`, or package-manager pins changed** | Keep workflow, container, and `package.json` in sync — lessons for **DEPLOYMENT.md**, **TECHNICAL_REFERENCE.md**, **CONTEXT_PROMPT.md**. |
 | **Deploy scripts, systemd units, or process stop/restart behavior** | `TimeoutStopSec`, blue-green `systemctl stop`, and graceful-shutdown tradeoffs affect **wall-clock deploy time** as well as request safety — **DEPLOYMENT.md** (and **CONTEXT_PROMPT** if it changes operator expectations). |
@@ -158,7 +169,7 @@ Do **not** rely only on the immediate trigger. Skim **multiple signal sources** 
 - `WORKFLOW.md`
 - `TRACKING_SCHEMA.md`
 - `prompts/` (reusable prompt library — includes `personal-beta-outreach.md`, `user-facing-content-sync-audit.md`, `microcopy-centralization.md`, `engineering-skill-library.md`)
-- `mcp-server/` — MCP packaging: `README.md`, `content/` (kickoff/bootstrap, greenfield intake, scaffold JSON, post-bootstrap messaging, Cursor rule fragments), **`content/FORGETRAIL_LITE.md`** (portable kickoff — when propagation touches **URL import / scrape**, **markup drift**, **LLM verbatim recover fallback**, or **failure-copy vs wrong-URL** UX, update **§7.2** and bump the Lite **version** in header, footer, and the §12 `AGENTS.md` snippet), `src/index.ts` (e.g. `getNewProjectKickoff`, `getGreenfieldIntakePrompt`)
+- `mcp-server/` — MCP packaging: `README.md`, `src/`; repository-root `content/` (kickoff/bootstrap, greenfield intake, scaffold JSON, post-bootstrap messaging, Cursor rule fragments), **`content/FORGETRAIL_LITE.md`** (portable kickoff — when propagation touches **URL import / scrape**, **markup drift**, **LLM verbatim recover fallback**, or **failure-copy vs wrong-URL** UX, update **§7.2** and bump the Lite **version** in header, footer, and the §12 `AGENTS.md` snippet), `src/index.ts` (e.g. `getNewProjectKickoff`, `getGreenfieldIntakePrompt`)
 
 ## What I just built/changed
 
@@ -178,7 +189,7 @@ You are propagating from a live app into ForgeTrail templates **on both tracks**
 
 Complete the **Discovery scan** subsection above unless the run is narrowly scoped to a **single** known artifact.
 
-**If the run is periodic or catch-up:** complete **Journal-driven propagation** (journal time window + substantive bullets) **before** relying only on `git log` or chat context.
+**If the run is periodic or catch-up:** complete the **Evidence window and freshness** check and **Journal-driven propagation** where the journal is current. A stale journal requires the full Git/spec/code gap, not a shorter review.
 
 Then read the feature/change description (or the conversation history) and the relevant app source files and docs to fully understand:
 
@@ -277,7 +288,7 @@ After making edits, do a quick cross-check:
 
 Update any that are out of sync. These docs are the first thing a human or agent reads — stale information here propagates confusion into every project that starts from ForgeTrail.
 
-**ForgeTrail Lite parity:** When the propagation adds or changes **external URL → structured record** behavior (layered fetch/parse, **empty extract vs bad URL**, optional **last-resort** small-model recover from stripped HTML, env opt-out, diagnostics without full HTML in analytics), update **`content/FORGETRAIL_LITE.md`** (**§7.2**; bump **v1.x** if the section changed materially) and cross-check **`README.md`**, **`WORKFLOW.md`**, and **`INITIAL_PROMPT.md`** for citations — Lite-only projects may never open full **`docs/TECHNICAL_REFERENCE.md`**.
+**ForgeTrail Lite parity:** When the propagation adds or changes **external URL → structured record** behavior (layered fetch/parse, **empty extract vs bad URL**, optional **last-resort** small-model recover from stripped HTML, env opt-out, diagnostics without full HTML in analytics), update **`content/FORGETRAIL_LITE.md`** (**§7.2**; bump the current Lite semantic version if the section changed materially) and cross-check **`README.md`**, **`WORKFLOW.md`**, and **`INITIAL_PROMPT.md`** for citations — Lite-only projects may never open full **`docs/TECHNICAL_REFERENCE.md`**.
 
 **Triplicate optional sections:** When **§4.3**, **§4.4**, or **§7.1** (or **§7.2**) in **`FORGETRAIL_LITE.md`** change, sync the matching optional blocks in **`README.md`** and **`WORKFLOW.md`** in the same pass — see **`update-log.md`** (FORGETRAIL_LITE release checklist, item 3).
 

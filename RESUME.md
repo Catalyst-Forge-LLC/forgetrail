@@ -1,46 +1,25 @@
 # Resume ForgeTrail (this repo)
 
-Companion recipe update (2026-10-15): LocalHelm's verified release-target contract
-is now described in `content/COMPANION_TOOLS.md`, including explicit generated
-sources, exact archive publication, and the requirement to verify installed tool
-support before using newer checkout capabilities. No package release or push.
+This repository is the methodology product, CLI, MCP and templates. Start with this file and root TODO.md. INITIAL_PROMPT.md, CONTINUATION_PROMPT.md and docs/[App Name] files are consumer templates, not instructions to bootstrap this repository.
 
-Latest local change (2026-10-06): npm release contracts are explicit in Lite v2.2.4,
-planning/scaffolding, the release template, and LocalHelm's companion recipe.
-Verify the real public package, version/build/README sources, packed contents,
-and read-only Publish target. Generated releases behind private roots need
-verified target support or a manual path with LocalHelm support pending.
-The preceding FilePress Ship rule remains: nested sites need build/upload plus
-root delegation to recorded hosting targets. No publication, deployment or push.
+## Current work (2026-12-03)
 
-Use this file after a folder rename or a new chat. Do **not** use `INITIAL_PROMPT.md` or `CONTINUATION_PROMPT.md` here. Those start or resume **app** projects that adopt ForgeTrail.
+The EF catch-up covers 367 commits from 2026-07-01 through `a47ba2b6`. Its journal stops at 2026-05-19, so Git/specs/current code supply the later evidence. See [the audit and coverage record](specs/completed/ef-propagation-2026-12-03.md) for findings, propagation destinations and verification status.
 
-**Paste this into a new chat:**
+CLI 0.5.22 and Lite v2.3.0 are prepared locally with operations, billing isolation, safe retry, durable-state and mobile recovery guidance. The new optional [OPERATIONS template](docs/OPERATIONS.md) is discoverable through getTemplate. 13 existing tests, the package gate and live MCP retrieval passed; evidence and limits are recorded in the audit.
 
-> Read `RESUME.md`, `docs/FORGETRAIL_RENAME.md`, and `TODO.md`. Do not restart the rename.
+Registry checked 2026-12-03: `forgetrail@0.5.21`, `forgetrail-mcp@0.4.4`. Local MCP is also 0.4.4 but has a newer content dependency floor than the published metadata. See [NPM.md](docs/NPM.md) for the release order and installed-content distinction. No publication or deployment is implied.
 
----
+## Product and locations
 
-## Where we are (2026-08-20)
+Product: ForgeTrail, https://forgetrail.dev. Tagline: Forge the path. Keep the trail. GitHub: Catalyst-Forge-LLC/forgetrail. Copy guide: docs/FORGETRAIL_RENAME.md.
 
-The product is **ForgeTrail** (https://forgetrail.dev is live). Tagline: **Forge the path. Keep the trail.** Category line: **A persistent development system for building software with AI agents.** Copy rules: `docs/FORGETRAIL_RENAME.md`.
+Canonical content is `content/`; the marketing site is `site/`. Preview: `pnpm site:dev`. Build: `pnpm site:build`. Ship is an external deployment and requires authorization. Application project records live in `appledger/`; this methodology repository uses root TODO.md, specs and update-log.md.
 
-This repo and sibling consumers were renamed (CLI `forgetrail`, `.forgetrail/`, Lite `FORGETRAIL_LITE.md` v2.0.0, MCP tools `getForgeTrail*`, env `FORGETRAIL_*`). Local clone is `Z:/workspace/forgetrail`. `.cursor/mcp.json` points at that path.
+## Preserve
 
-GitHub slug is **`Catalyst-Forge-LLC/forgetrail`**. The old `forge-kit` URL redirects.
-
-The marketing site lives in **`site/`**. Preview: `pnpm site:dev`. Redeploy: `pnpm ship`.
-
-npm registry checked 2026-09-30: `forgetrail@0.5.7` and `forgetrail-mcp@0.4.3`. The tree prepares CLI `0.5.8` and MCP `0.4.4`; neither is published. Publish CLI first, then raise the MCP dependency floor and update its lockfile before the MCP release. See [docs/NPM.md](docs/NPM.md). On Windows, prefer `pnpm dlx forgetrail` over npm 12 `npx`.
-
-## Remaining
-
-- P2 items in [specs/suite-cohesion-prelaunch-review.md](specs/suite-cohesion-prelaunch-review.md). This repository stays the template source. Application repositories carry `appledger/`.
-- xFacts package names wait on the `@xfacts` npm org. The map is in the x-facts repo, `specs/NPM-NAMING.md`.
-
-## Do not
-
-- Re-run a full ForgeKit → ForgeTrail string replace.
-- Use `INITIAL_PROMPT.md` or `CONTINUATION_PROMPT.md` as the kickoff for this methodology repo.
-- Put the marketing site in a sibling `forgetrail-site` folder. It belongs in `site/`.
-- Tell app repos to add `forgetrail` as a runtime dependency.
+- Do not restart the ForgeKit rename or treat historical names as current API names.
+- Do not create a sibling marketing-site folder or add ForgeTrail as an app runtime dependency.
+- Keep the verified LocalHelm release-target contract and FilePress root-to-site Ship delegation.
+- Preserve open companion/suite follow-ups in TODO.md; do not mark proposed work shipped.
+- Commit completed batches; the operator handles pushes and publication unless explicitly requested.

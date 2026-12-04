@@ -32,6 +32,7 @@ Canonical docs use `**Spec kind:** Canonical reference` in the header and track 
 
 | Document | Summary |
 |----------|---------|
+| `completed/ef-propagation-2026-12-03.md` | EF catch-up through `a47ba2b6`, operations and recovery guidance, source-specific checkpoints and release freshness |
 | `completed/npm-distribution.md` | Two npm packages (`forgetrail`, `forgetrail-mcp`); Try stays no-Node |
 | `completed/forgetrail-rename.md` | Naming pass, GitHub slug, live forgetrail.dev |
 | `completed/forgetrail-new-user-experience.md` | NUX / README front door — Genesis + Lite prove-it path (M1–M4 done; M5 optional deferred) |

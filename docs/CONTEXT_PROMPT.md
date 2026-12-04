@@ -183,6 +183,24 @@ _Hard-won debugging knowledge specific to your tech stack. These are the things 
 > - **Optimistic updates need HTTP-aware rollback.** If you patch local state before the server round-trip (e.g., toggling a star, changing a status), revert on **both** network errors (`catch`) **and** non-OK HTTP responses (`!res.ok`). Only catching thrown errors leaves the UI in the wrong state on 403/500 responses (which `fetch` resolves normally).
 > - **Success indicators must gate on `res.ok`.** A "Saved" flash, a "Deleted" toast, or closing a confirmation dialog should only fire when the server confirms success. Showing success unconditionally (e.g., in `finally`) means users believe their data is saved when the server silently rejected the PATCH.
 
+### Production integrity and operational evidence
+
+> 💡 **Lesson learned:** **Bound the operation, not just the HTTP request.** A disconnected client, closed panel and stopped server have different lifetimes. Specify cancellation versus background continuation, cap provider retries within the operation budget, and reconcile uncertain metered results by stable operation ID before another attempt.
+
+> 💡 **Lesson learned:** **Coordinate invariants in shared storage.** Per-process maps and locks do not protect quotas, promo redemption, webhook dedupe or scheduled sends across instances. Use atomic reservations/unique constraints and define how failed claims recover without replaying already-completed effects.
+
+> 💡 **Lesson learned:** **Separate durable intent from device preferences.** Onboarding progress, review results and unfinished domain drafts must survive cache clearing when promised. Persist them with the appropriate owner, acknowledge writes, and protect newer edits from late replies or another tab's stale revision.
+
+> 💡 **Lesson learned:** **A health badge must say what was proved.** Configuration present is not a successful API call; a ping is not a completed cron run; provider acceptance is not email delivery. Use capability-compatible probes, explicit uncertainty and last-success ages. Keep a failure-log path independent of analytics ingestion.
+
+> 💡 **Lesson learned:** **Payment environments are a single boundary.** Credentials, prices, customer IDs, webhooks, caches and links must agree. Keep mode server-owned and prevent casual changes after linkage. Never recover a missing sandbox value by using live credentials, or interpret a checkout redirect as confirmed fulfillment.
+
+> 💡 **Lesson learned:** **Operational metrics need provenance.** Name source, window, units, exclusions and freshness. CDN requests, analytics identities, account records and paying customers answer different questions; a current workflow stage is not a historical funnel. Do not turn missing data into zero activity.
+
+> 💡 **Lesson learned:** **Reviewability extends through export.** Preserve source revisions, accepted evidence, proposed edits, unresolved claims and approved artifact scope. Snapshot undo must detect intervening writes. Generated content is not verified merely because it has been saved.
+
+> 💡 **Lesson learned:** **Runbook freshness is part of shipping.** Validate deployed env names, DNS dependencies, schema, scheduler installation and active process identity separately from a passing build. A ready configuration file does not mean the running process has reloaded it. See OPERATIONS for the ongoing evidence contract.
+
 ## Design Philosophy
 
 _User experience principles that guide feature decisions. These should align with your BRAND_AND_PRODUCT.md._
@@ -354,6 +372,15 @@ _Things we tried that failed. Claude should NOT repeat these._
 > - **Don't shard Terms/Privacy into dozens of copy constants.** Legal pages belong in **markdown** per page; inline audits treat them as document sections, not UI shards to centralize.
 > - **Don't nest a second `overflow-y-auto` inside a panel's scrolling body.** A capped, independently scrolling block (`max-h-… overflow-y-auto`) inside a content pane that is itself inside the panel's scroll region creates the "double scroll" — two scrollbars in one column, trapped wheel events, and content the user can't reach. Let the panel body be the single scroll; make the rail `lg:sticky` so it rides along. **Exception:** genuine **master-detail** layouts may scroll the list column and the detail column independently side-by-side — but never nest a scroll *inside* the detail pane.
 > - **Don't reinvent panel chrome per component.** Copying `backdrop + fixed-right column + animate-in + a bespoke `-shell` class` into every slide-out panel multiplies subtle drift (scroll rules, width toggle, backdrop behavior) and makes the single-scroll contract impossible to enforce. Extract a shared `PanelShell` + `PanelSideNav` (see Patterns to Follow) and adopt it per panel.
+
+### Production anti-patterns
+
+- Do not mint a new idempotency key to recover an unknown outcome; first check the original operation.
+- Do not label a restricted permission response as an invalid credential without distinguishing the provider's actual error.
+- Do not erase a stale successful measurement when the latest refresh fails; retain it with its age and failure state.
+- Do not let an old save response clear or overwrite a newer draft, or let an account switch apply another account's callback.
+- Do not clear a provider customer link automatically because the current environment cannot find it.
+- Do not infer readiness from stored preparation counts, delivery from accepted mail, or human visits from edge requests.
 
 ## Recent Changes
 

@@ -399,3 +399,7 @@ Structure the FAQ as an accordion with a single open item at a time. Lead with t
 > 4. Warm color foundations: Avoid the sterile blue-grey of typical SaaS. Use warm neutrals — parchment-toned light themes, deep navy (not pure black) dark themes. The difference is subtle but emotionally significant, especially for products targeting professionals.
 >
 > 5. Terminology care: User-facing labels for negative outcomes deserve attention. "Not Selected" instead of "Rejected." "On Hold" instead of "Paused." The word choice is brand expression.
+
+## Capability and commercial truth
+
+> 💡 **Lesson learned:** A product promise must match the whole workflow. State what previews, downloads, recurring plans and trial allowances actually include; keep help, pricing and enforcement aligned. Distinguish generated, reviewed and ready. Offer desktop guidance through the benefit of a larger workspace while keeping mobile tasks usable. Do not market proposed calibration, automation or outcome improvements as shipped capabilities.

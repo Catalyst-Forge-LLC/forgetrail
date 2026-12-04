@@ -126,6 +126,12 @@ These phases emerged from the actual build sequence across all sessions. They're
 
 ---
 
+### Live-product operations and lesson catch-up
+
+At Phase 7 and after launch, adopt **OPERATIONS.md** when the app has users, external services, billing or scheduled work. Maintain source definitions, capability checks, bounded recovery actions, execution heartbeats and verification evidence. The smallest project can keep these facts in existing context/deployment notes instead. Lite §7.3 carries the minimum contract.
+
+Before a propagation catch-up, compare the product journal's latest date and source revision with Git and the ledger. If the journal is stale, disclose the gap and inventory commits/specs through a recorded end revision. Use a source-specific propagation checkpoint; an unrelated template change does not advance another app's checkpoint. Preserve both named feature homes and reusable lessons, and separate implemented code from production verification.
+
 ## 1b. Using ForgeTrail with gstack (optional)
 
 If the project repo has [gstack](https://github.com/garrytan/gstack) installed (slash-command skills for Claude Code), ForgeTrail and gstack are **complementary layers** rather than competing systems. They solve different problems:

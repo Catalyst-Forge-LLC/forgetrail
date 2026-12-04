@@ -403,6 +403,26 @@ Every password input should have a show/hide toggle button positioned inside the
 
 ---
 
+## Operational dashboards (optional)
+
+Lead with decisions: what needs attention, whether core work succeeds, and whether the product is growing. Use a restrained hierarchy of summary, trend and drilldown; avoid giving every metric the same visual weight. Make date range, environment and source freshness visible. Use consistent units and compact readable numbers, with exact values and definitions available on demand.
+
+Give healthy, degraded, failed, unknown and stale states text and shape as well as color. A missing integration gets a useful setup state, not a zero chart. Keep source links, diagnostic evidence and recovery actions one step from the affected metric. Provide accessible tabular equivalents for charts and keyboard-operable drilldowns.
+
+## Responsive first paint and persistent actions
+
+> 💡 **Lesson learned:** Test narrow layouts before the first scroll and before hydration settles. Collapse navigation by available width, allow text to wrap, and give logos/actions explicit shrink rules. Mobile eyebrow phrases can stack without a dangling separator. Desktop-oriented workflows may offer a dismissible suggestion explaining the benefit of a larger screen, while retaining useful mobile actions.
+
+Use a constrained flex dialog: nonshrinking header/footer, `min-height: 0` scrolling body and enough end padding for its last line/focused field. Verify short screens, dynamic browser chrome, keyboard and zoom. Avoid vertically centering overflowing content so its start becomes unreachable.
+
+## Recovery at the point of action
+
+> 💡 **Lesson learned:** An error that exists above the viewport can look like a button doing nothing. Present the failure by the triggering workflow, announce it accessibly, and move it into view when appropriate. Preserve entered work and distinguish retry, reconcile, cancel and delete. A failed-import card can expose a confirmed delete action without forcing a detail-menu detour.
+
+## Acknowledged progress and continuity
+
+Progress represents observed stages or completed work; avoid invented percentages. Separate a saved record, completed generation, human review and readiness. Offer context-preserving links into the next useful task, and restore focus/history on return. Never clear a draft, finish onboarding, or declare a purchase complete before the relevant acknowledgment.
+
 ## Terminology & Tone in the UI
 
 _User-facing labels carry emotional weight. Define conventions here._

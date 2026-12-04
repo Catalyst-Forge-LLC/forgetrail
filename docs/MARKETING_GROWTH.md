@@ -299,3 +299,9 @@ _Run this before building your editorial calendar. The goal is to surface conten
 | **Total**         |            |             |
 
 No paid ads without a proven CAC benchmark from organic.
+
+## Attribution and conversion evidence
+
+[Define acquisition source, campaign allowlist, signup attribution, activation event, cohort/window and consent/exclusions.]
+
+> 💡 **Lesson learned:** Traffic sources are evidence of recorded referral activity, not automatically distinct humans or customers. Keep raw edge requests, analytics visitors, signups and paid conversions separate. Label tracking outages and known internal/test traffic. Use matched windows and a defined funnel before attributing a launch result to a campaign; missing historical events cannot be recovered by relabeling CDN counts.

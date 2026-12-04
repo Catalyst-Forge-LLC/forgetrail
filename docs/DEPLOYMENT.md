@@ -125,6 +125,14 @@ Typical stack: domain at **Namecheap** (or any registrar), **Cloudflare** for DN
 
 > 💡 **Lesson learned:** If your app uses Playwright (headless browser), budget 2x the RAM. A 1GB droplet can't handle Playwright + app server concurrently. Consider: move scraping to async worker, upgrade to 2GB, or drop Playwright for lighter alternatives.
 
+### Cutover inventory and runtime verification
+
+Before DNS migration, inventory every dependent hostname and record: app/origin, analytics proxy, mail authentication, verification and webhook destinations. Preserve exact labels and targets; follow each provider's proxy-mode requirements. After cutover check public DNS, TLS, browser script/CSP and actual event/mail/webhook arrival. A working homepage does not verify its integrations.
+
+Track deployment evidence separately: build passed, schema applied, process restarted, expected build serving, scheduler installed, real capability verified. In multi-slot deployments serialize rollout and verify the health response belongs to the unit/build being activated, not an unrelated process on the same port. Record drain and rollback behavior for work still in flight.
+
+For each secret, record its name, environment, owner, scope and runtime reload path, never its value. Align live/test keys, prices and webhook secrets together. A local `.env` entry does not establish production configuration.
+
 ### Environment Variables
 
 | Variable   | Purpose   | Where Set                              |
@@ -195,7 +203,10 @@ _Dependencies: Phase 1_
 
 ### Health Checks
 
-- [Endpoint]: [What it checks, expected response]
+- [Endpoint]: [What it checks, expected response, timeout, cost, required permission and freshness]
+- Record configuration, reachability and end-to-end evidence separately; see [OPERATIONS.md](OPERATIONS.md).
+- Scheduled jobs need an installed schedule and successful execution heartbeat. A shared-secret ping alone leaves the schedule unverified.
+- Passive checks must not send emails, create charges, or run model completions. Document explicit test actions separately.
 
 ### Backup Strategy
 

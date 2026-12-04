@@ -183,6 +183,58 @@ _[Same structure as above]_
 
 **API Routes:** document import, refresh, user config PATCH, and any prerequisite errors (`so we suggest X` → assertive voice).
 
+### [Admin operations dashboard and service health (optional)]
+
+[Routes, admin authorization, source adapters, bounded refresh/cache, metric definitions, incident drilldowns and structured agent reads. Use OPERATIONS.md for the service inventory, metric dictionary and recovery procedures.]
+
+> 💡 **Lesson learned:** Configuration, connectivity, authorization and successful user work are different evidence levels. A failed read-only probe may reflect a restricted key; a healthy API does not prove browser collection or scheduled execution. Retain unknown, stale and partial states rather than manufacturing zeroes or an all-green aggregate.
+
+### [Durable onboarding, drafts and navigation (optional)]
+
+[Classify state: account milestones and unfinished setup on the user record; domain drafts on their record; shareable view state in the URL; device chrome and ephemeral caches in browser storage. Document migration, account switching, save acknowledgement, safe return URLs and conflict handling.]
+
+> 💡 **Lesson learned:** Persisting a draft is not enough if a delayed response can replace newer edits. Bind callbacks to the initiating account, record and operation; use revision checks and latest-response guards. Do not advance or clear a wizard before the server acknowledges the write.
+
+### [Metered generation and recoverable background work (optional)]
+
+[Operation IDs, persisted states, status reads, wall-clock budgets, cancellation semantics, result retention, idempotency keys, quota reservations and multi-instance coordination. State whether work survives closing a panel, a disconnected browser, or a server restart; these are separate guarantees.]
+
+> 💡 **Lesson learned:** A transport timeout is not proof that expensive work failed. Reconcile the saved operation before offering a new attempt. Process-local locks cannot coordinate deployment slots; use a shared atomic boundary for scarce allowances and successful replay protection.
+
+### [Reviewable generated edits, provenance and undo (optional)]
+
+[Source revision, proposed edits, edit classification, evidence/source references, human confirmation, rejected or unresolved claims, write-back and export policy. Explain how a rebase detects changed source text and how snapshot undo avoids overwriting subsequent work.]
+
+> 💡 **Lesson learned:** A change ledger must distinguish moved, omitted, rephrased and newly introduced claims. Never invent a Before value or imply model-generated text is verified source evidence. Gate only the actions the product promises to gate, and keep the unresolved reason visible.
+
+### [Evidence library and accepted context (optional)]
+
+[Reusable source items, canonical URL/deduplication, grouping, editable metadata, record-scoped selections, generated drafts, acceptance and removal. Separate imported public material from approved facts supplied to downstream generation.]
+
+### [Preference feedback and lifecycle closeout (optional)]
+
+[Explicit feedback/rating versus inferred fit, trigger conditions, dismissal lifetime, undo, privacy boundaries and downstream use. Document terminal-state follow-ups, optional notes and updating base profile data without claiming unshipped learning/calibration.]
+
+### [Export manifests and allowance allocation (optional)]
+
+[Preview is distinct from download. Define included artifacts, missing/pending items, scope confirmation, manifest, costs/allowances and repeated-download rules. Build from the approved scope; do not charge silently for an empty or different bundle.]
+
+### [Time-zone-aware scheduling and concurrent edits (optional)]
+
+[Store an unambiguous instant plus the relevant named zone; preserve source zone when the viewer changes location. Define ambiguous/nonexistent local-time handling, confirmation, reminder recalculation, calendar export, draft round creation and conflict responses.]
+
+### [Signup notifications and attribution (optional)]
+
+[Account-creation event, notification recipient configuration, idempotency, delivery records and bounded allowlisted attribution. Keep operator notification failure independent of signup success. See OPERATIONS.md for mail-path and privacy checks.]
+
+### [Isolated billing environments (optional)]
+
+[Server-owned account mode, permission to change it, lock after provider linkage, keys/prices/customer/subscription mapping, webhook route/secrets, cache keys and environment-aware links. Document existing-account migration separately. A display flag alone does not isolate billing.]
+
+### [Scheduled lifecycle jobs (optional)]
+
+[Authentication, schedule/timezone/host, eligible records, skipped reasons, overlap protection, durable sent markers, idempotency, bounded batches and heartbeat. Separate a ping from the work; document the failure and replay path.]
+
 ## AI/LLM Integration
 
 _If your app uses AI, document the integration patterns here. Record the Phase 1 **content-generation pattern** (runtime API, build-time seed, or BYO-LLM paste) and **provider** — including **local Ollama** when used (`OLLAMA_BASE_URL`, `OLLAMA_MODEL`; setup/test via ForgeTrail **`setup-ollama`** / **`test-ollama`**). Default local models: **Granite 4.1** or **Gemma 3** instruct — not reasoning/thinking models unless product requirements say otherwise._

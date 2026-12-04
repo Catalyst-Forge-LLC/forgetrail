@@ -462,6 +462,40 @@ _Use when DOCX or PDF resume import runs an LLM “map to skeleton” step befor
 
 ---
 
+## 13. Operations and source truth (if applicable)
+
+- [ ] Missing optional config, invalid credentials, insufficient probe permissions, 429, timeout and provider outage produce distinct useful states.
+- [ ] One failing provider does not hide the others; last successful data remains visibly stale, never zero-filled.
+- [ ] Health refresh sends no mail, creates no charges and starts no model job. Explicit test actions disclose effects.
+- [ ] Verify frontend asset loading and actual analytics event arrival after a DNS/CSP change; server reachability alone is insufficient.
+- [ ] A configured cron secret with no scheduled executions remains unverified. Zero-eligible successful runs update the heartbeat.
+- [ ] Metrics match their source, period/timezone, exclusions, units and drilldowns; test/admin/synthetic activity is labeled or excluded.
+- [ ] Query credentials and provider payloads never reach public loaders, browser bundles, logs or exported summaries.
+- [ ] Non-admin and delegated non-admin access cannot read operator metrics or execute actions. Agent access follows the same contract.
+- [ ] AI briefing, if present, cites its snapshot, handles missing sources and cannot execute suggested remediation.
+
+## 14. Billing, metering and asynchronous recovery (if applicable)
+
+- [ ] Live and test users receive matching keys, prices, sessions, portal links and webhook processing. Missing test config fails closed.
+- [ ] A forged mode, wrong-environment webhook, duplicate event and wrong-account checkout confirmation cannot grant entitlements.
+- [ ] A failed webhook claim can recover; a successful replay cannot reset counters twice.
+- [ ] A legacy customer from another environment produces a visible recovery message and preserves the saved link.
+- [ ] Exercise concurrent quota/promo/download attempts across separate server processes, not just two calls inside one process.
+- [ ] Disconnect after a metered request begins; recover by the same operation ID without repeating uncertain work.
+- [ ] Test provider timeout, HTML proxy error, malformed success body and missing redirect URL. The error is visible near the action at phone and short desktop heights.
+- [ ] Confirm payment success using the returned session/subscription and account ownership; pending fulfillment offers safe reconciliation.
+
+## 15. Continuity, review and mobile first paint (if applicable)
+
+- [ ] Clear browser storage: account milestones and saved drafts survive; device preferences may reset as documented.
+- [ ] Delay/reorder save responses, switch records/accounts and edit from two tabs. Newer work is not overwritten and conflicts preserve the draft.
+- [ ] Save-and-continue-later retains unfinished onboarding; a failed completion leaves a retryable state.
+- [ ] First mobile paint, before scrolling, fits header/menu/sign-in/actions. Test 320px, typical phone width, zoom, short height and the software keyboard.
+- [ ] Sticky footer leaves the last content line and focused control reachable. Empty boards can scroll; recovery/delete controls work without opening the full record.
+- [ ] Review generated edits and evidence, change the base revision, then rebase/undo. Conflicts are explicit and exports match the accepted manifest.
+- [ ] Confirm scheduling across zones and DST boundaries; reminders and calendar downloads use the same instant.
+- [ ] Signup succeeds when an operator notification fails; From/Reply-To, bounded attribution, duplicate triggers and missing referrer behave as documented.
+
 ## Notes
 
 > 🔧 **Guidance:** Add test-specific notes, known issues, or environment-specific workarounds here.

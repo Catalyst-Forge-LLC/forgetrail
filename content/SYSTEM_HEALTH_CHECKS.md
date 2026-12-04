@@ -129,3 +129,9 @@ Mac/Linux: thin `test-pocketbase.sh`, `setup-ollama.sh`, `test-ollama.sh` callin
 | Custom API | `GET /health` with env-backed URL (same pattern as PocketBase) |
 
 Keep each check **one script**, **one bat**, **exit code 0/1**, plain-language console output.
+
+## Production service checks
+
+Local dependency checks above do not establish production capability. Use `docs/OPERATIONS.md` for a live service inventory and evidence levels. A product status page should distinguish configured, reachable, authorized, successfully exercised, unverified and stale. Use short read-only probes compatible with restricted keys; do not label a send-only credential broken because it cannot list domains.
+
+Analytics needs DNS/TLS, script/CSP, ingestion and query checks. Scheduled jobs need a last-success heartbeat, not only a configured secret. Email acceptance and inbox delivery are separate. Keep paid or externally visible tests behind explicit actions; never make a routine refresh send a message or start a model completion.

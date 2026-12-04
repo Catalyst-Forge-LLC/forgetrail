@@ -13,16 +13,13 @@ After each run of **`prompts/propagate-to-forgetrail.md`**, append a row to the 
 **FORGETRAIL_LITE release checklist** (when editing `content/FORGETRAIL_LITE.md`):
 
 1. **Version strings** — bump every `v#.#.#` in the file: header block (~line 3), `AGENTS.md` snippet in §12, footer. Canonical source is the header; keep all three in sync.
-2. **`schemaVersion`** in §11 starter JSON — bump only when `workflow_tracking.json` shape changes (e.g. `lite-1` → `lite-2`).
-3. **Cross-doc sync (triplicate optional sections)** — if these Lite sections change materially, mirror the same guidance in **`README.md`** and **`WORKFLOW.md`**:
-   - **§4.3** — LLM-generated JSON seed/fixture prompt
-   - **§4.4** — Tavily / Brave web search onboarding
-   - **§7.1** — runtime / build-time / BYO-LLM content patterns (+ §7.2 URL import when applicable)
-   README anchors: "Optional: LLM-generated JSON", "Optional: web search APIs", "Optional: LLM-backed content", "Listing / article URL import".
+2. **Ledger contract** — Lite uses `appledger/`. Do not bump or recreate retired `workflow_tracking.json` starter schemas.
+3. **Cross-doc sync** — keep WORKFLOW phase guidance, public README/INITIAL_PROMPT entry points and the relevant content/template sections consistent. README links recipes rather than duplicating them. Production operating guidance lives in Lite §7.3, SYSTEM_HEALTH_CHECKS and OPERATIONS.
 4. **Append this log** — table row + Detail when the Lite edit ships.
 
 | Date (ISO) | Summary |
 |------------|---------|
+| 2026-12-03 | **EF production catch-up + Lite v2.3.0:** permission-aware operations, metric provenance, durable recovery, isolated billing and verified scheduling. Refresh source-specific propagation and release guidance; CLI 0.5.22 prepared, not published. |
 | 2026-10-06 | **npm release contracts + FORGETRAIL_LITE v2.2.4:** record the actual public package root, version/build/README sources and release path. Verify LocalHelm status/Publish against that target; generated packages behind private harnesses need verified support or an explicit manual release path. Packed changes require a new npm version; quiet rows, site Ship and personal installs do not establish registry freshness. Not published. |
 | 2026-10-06 | **FilePress Ship setup + FORGETRAIL_LITE v2.2.3:** Phase 2, Lite, MCP companion recipes and deployment template require site build/upload plus root delegation for nested sites. Record explicit hosting targets, preserve existing app commands, verify installation/discovery, and keep unresolved hosting pending. Preparing scripts does not provision or deploy. Not published. |
 | 2026-09-29 | **Suite review P2:** session start runs appledger orient when the command is on PATH, and an edit under appledger/ runs appledger check. getPhaseGuidance accepts a numeric phase. Later templates name appledger records. The home page says this repo is the template source. RESUME, NPM, and the spec index match the published versions. Not published until the next version bump. See specs/suite-cohesion-prelaunch-review.md section 11. |
@@ -388,3 +385,9 @@ Reusable whole-app UX audit, generalized from an Exec Foundry pass that produced
 
 - **`prompts/ux-cohesion-audit.md`** (new) — app-agnostic prompt for a fresh-eyes, cross-cutting read of where a product confuses, blocks, distracts, or fails to delight. Codifies: a **two-lens method** (Lens A cross-cutting "feels like N apps" themes — inconsistent interaction/save/confirm models, silent feedback, opt-in-only discoverability, missing global keyboard model, fragmented system legibility, vocabulary/state drift; Lens B surface-by-surface findings); a **Step 0** that reads the existing spec/doc corpus so the audit *points at* owned specs instead of re-speccing them (mandatory "relationship to existing specs" table); a **Critical/High/Medium/Low + XS–L effort** model with **delight as a first-class tier**; and a three-tier prioritized plan (trust → cohesion → loved). All placeholders bracketed and stack-neutral.
 - **`README.md`** — prompt file tree gains `ux-cohesion-audit.md` (and the previously-missing `panel-usability-audit.md`).
+
+## Detail: 2026-12-03 — EF production catch-up
+
+Source: Exec Foundry through `a47ba2b6`; 367 commits reviewed by family from July 1. [Coverage and verification](specs/completed/ef-propagation-2026-12-03.md). The stale journal was supplemented by Git, specs and current implementation.
+
+New optional OPERATIONS template plus feature homes, tests, quality/design/deployment guidance and Lite §7.3 carry production lessons without copying application-specific taxonomies. Health is evidence with a timestamp and scope, not a boolean inferred from configuration. Recovery preserves durable intent and billing boundaries. RESUME/NPM and propagation instructions now distinguish reviewed, implemented, verified and published state.
