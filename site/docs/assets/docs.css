@@ -401,3 +401,10 @@ a:hover {
 .docs-brand img { display: none; }
 .docs-article > h1 { font-family: var(--docs-display); font-size: clamp(3.2rem, 6vw, 4.8rem); font-weight: 800; line-height: 0.88; }
 .docs-article h2 { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+
+/* Phones: commands wrap instead of running off the screen, and wide tables keep readable columns. */
+@media (max-width: 40rem) {
+	.docs-article pre, .docs-article pre code { font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+	.docs-article pre { padding: 1rem; tab-size: 2; }
+	.docs-article table:has(tr > :nth-child(4)) :is(th, td) { min-width: 8.5rem; }
+}

@@ -102,6 +102,6 @@ Lessons shipped in Lite and in MCP search are first-party notes from Catalyst Fo
 
 Flags, the phase table, and install details live in the [docs](/docs).
 
-Open source under [Apache License 2.0](https://github.com/Catalyst-Forge-LLC/forgetrail/blob/main/LICENSE). Built by [Catalyst Forge](https://catalystforge.com).
+Open source under [Apache License 2.0](https://github.com/Catalyst-Forge-LLC/forgetrail/blob/main/LICENSE). Built by [Catalyst Forge](https://catalystforge.com/tools/).
 
 <script src="/trail.js" defer></script>
