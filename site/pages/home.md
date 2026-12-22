@@ -4,7 +4,46 @@ description: "ForgeTrail guides you and your coding agent from defining a projec
 order: 0
 ---
 
-<section class="value-hero" aria-label="ForgeTrail overview"><div class="value-intro"><p class="value-kind">Development system for you and your coding agent</p><h1 class="hero-phrased"><span class="hero-phrase">Build software with AI,</span> <span class="hero-phrase">from idea to release.</span></h1><p class="value-lede">ForgeTrail guides you and your coding agent from defining a project to building a working version, improving it, and preparing it to ship. Phase guidance and review checkpoints make the next step clear; AppLedger keeps the decisions, evidence, lessons, and handoffs with the project.</p><div class="cta-row"><a class="cta cta-primary" href="/try">Try ForgeTrail Lite</a><a class="cta cta-secondary" href="#from-idea-to-working-software">See a project take shape</a></div><p class="value-limit">Start with Lite. Manual use needs no Node or MCP. The agent must write the handoff and follow the approval gates.</p></div><figure class="value-proof"><figcaption>Illustrative project: desk-stamp</figcaption><p><strong>Before: an idea with unresolved choices</strong><br>A CLI to date Markdown notes. What should the first command do? Where should it keep data?</p><div class="value-result"><p><strong>With ForgeTrail: agree, then build</strong><br>Approve a short brief, record the choices in AppLedger, then build the first command end to end with checks.</p></div><p><strong>After: a working core and a next step</strong><br>You can run the command and inspect what passed. Stabilization and release checks have a place in the plan.</p><p class="value-note">Illustrative workflow, not a delivered customer project. You review the work before moving to the next phase.</p></figure></section>
+<section class="stage" aria-label="ForgeTrail overview">
+<div class="top">
+<div class="copy">
+<h1>Build software with AI, from idea to release.</h1>
+<p class="lede">ForgeTrail guides you and your coding agent from defining a project to a working version, then improving it and getting it ready to ship. You review the work at every checkpoint.</p>
+<a class="cta" href="/try">Try ForgeTrail Lite</a>
+</div>
+<img class="anvil" src="/art/anvil.webp" alt="" width="1139" height="910">
+</div>
+<div class="trail">
+<div class="scroll">
+<div class="way" role="group" aria-label="The seven phases" style="--heat: 233">
+<svg viewBox="0 0 1440 190" aria-hidden="true">
+<filter id="glow" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+<path d="M-30 92 C 90 20 190 22 290 78 S 480 168 590 112 S 770 12 890 66 S 1070 170 1180 112 S 1370 26 1480 62"/>
+<path class="glow" pathLength="1000" d="M-30 92 C 90 20 190 22 290 78 S 480 168 590 112 S 770 12 890 66 S 1070 170 1180 112 S 1370 26 1480 62" filter="url(#glow)"/>
+<path class="hot" pathLength="1000" d="M-30 92 C 90 20 190 22 290 78 S 480 168 590 112 S 770 12 890 66 S 1070 170 1180 112 S 1370 26 1480 62"/>
+</svg>
+<button type="button" style="left: 8.33%; top: 20.1%" data-heat="101" class="done" aria-pressed="false">Plan</button>
+<button type="button" style="left: 22.22%; top: 49.6%" data-heat="233" class="done" aria-pressed="true">Build spine</button>
+<button type="button" style="left: 36.11%; top: 71.9%" data-heat="364" aria-pressed="false">Stabilize</button>
+<button type="button" style="left: 50.00%; top: 27.5%" data-heat="500" aria-pressed="false">Iterate</button>
+<button type="button" style="left: 63.89%; top: 42.1%" data-heat="630" aria-pressed="false">Refine</button>
+<button type="button" style="left: 77.78%; top: 70.8%" data-heat="763" aria-pressed="false">Align</button>
+<button type="button" style="left: 91.67%; top: 28.4%" data-heat="898" aria-pressed="false">Harden</button>
+</div>
+</div>
+<div class="phase" aria-live="polite">
+<div hidden><h2>Plan</h2><p>Agree a short brief: what the first version does, where it keeps data, and what a successful run must do. You approve it before anything is built.</p></div>
+<div><h2>Build spine</h2><p>Wire the main job end to end into a version you can run, with checks.</p></div>
+<div hidden><h2>Stabilize</h2><p>Fix critical bugs and handle errors, so the main path is reliable.</p></div>
+<div hidden><h2>Iterate</h2><p>Add features one at a time, each with tests or a manual test note.</p></div>
+<div hidden><h2>Refine</h2><p>Make the code clearer, split it up, and remove what is dead.</p></div>
+<div hidden><h2>Align</h2><p>Make the name, copy, and experience agree, and the README match reality.</p></div>
+<div hidden><h2>Harden</h2><p>Review security and performance, set up deployment, and check the live version.</p></div>
+</div>
+</div>
+</section>
+
+Start with Lite. Manual use needs no Node or MCP. The agent must write the handoff and follow the approval gates.
 
 ## From idea to working software
 
@@ -64,3 +103,5 @@ Lessons shipped in Lite and in MCP search are first-party notes from Catalyst Fo
 Flags, the phase table, and install details live in the [docs](/docs).
 
 Open source under [Apache License 2.0](https://github.com/Catalyst-Forge-LLC/forgetrail/blob/main/LICENSE). Built by [Catalyst Forge](https://catalystforge.com).
+
+<script src="/trail.js" defer></script>

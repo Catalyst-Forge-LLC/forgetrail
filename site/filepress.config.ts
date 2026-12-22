@@ -10,10 +10,9 @@ export default defineFilepressConfig({
 	tagline: 'Forge the path. Keep the trail.',
 	lede: "Development system for you and your coding agent",
 	homePage: 'home',
-	logo: '/logo.png',
-	ogImage: '/logo.png',
+	logo: null,
+	ogImage: '/og.png',
 	nav: [
-		{ label: 'Home', href: '/' },
 		{ label: 'Docs', href: '/docs' },
 		{ label: 'Try', href: '/try' },
 		{ label: 'GitHub', href: github, icon: 'github' }
