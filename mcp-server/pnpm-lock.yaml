@@ -18,8 +18,8 @@ importers:
         specifier: ^1.27.1
         version: 1.27.1(zod@3.25.76)
       forgetrail:
-        specifier: ^0.5.23
-        version: 0.5.23
+        specifier: ^0.5.26
+        version: 0.5.26
       zod:
         specifier: ^3.25.0
         version: 3.25.76
@@ -342,8 +342,8 @@ packages:
     resolution: {integrity: sha512-S8KoZgRZN+a5rNwqTxlZZePjT/4cnm0ROV70LedRHZ0p8u9fRID0hJUZQpkKLzro8LfmC8sx23bY6tVNxv8pQA==}
     engines: {node: '>= 18.0.0'}
 
-  forgetrail@0.5.23:
-    resolution: {integrity: sha512-UougEKCbbTcJp1lbCkAqiRujSqaVrhPM4mafCe4IlVfbIrj90ccya85T9mwpoLdCjkphJjHBEHdGe4ioYHmyBw==}
+  forgetrail@0.5.26:
+    resolution: {integrity: sha512-nExy8b0VD+l66zMtR9BW9zO3g98sHD7mcKqhl/b4ggOJl7W54DS6conI1huA2DD2M5E/Pn7mZlHlmDov+FZlRQ==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -882,7 +882,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  forgetrail@0.5.23: {}
+  forgetrail@0.5.26: {}
 
   forwarded@0.2.0: {}
 
