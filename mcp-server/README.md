@@ -12,6 +12,8 @@ From npm (no clone required for the bin):
 npx -y forgetrail-mcp
 ```
 
+That command starts the **stdio** server. Cursor and Claude keep using this default. TrueForge cannot attach a stdio process; start HTTP mode instead (see [HTTP mode for TrueForge](#http-mode-for-trueforge)).
+
 From 0.4.2, this package depends on `forgetrail` and reads `WORKFLOW.md` and `content/` from it. `FORGETRAIL_ROOT` is optional; set it only to use a clone or another copy. If no methodology is found, `ping` reports `content missing` and every other tool returns an error instead of an answer.
 
 From the **ForgeTrail repo root** (local clone):
@@ -68,10 +70,13 @@ If the app already has **`docs/GENESIS.md`**, after MCP is connected call **`ing
 | Variable | Purpose |
 |----------|---------|
 | `FORGETRAIL_ROOT` | Path to ForgeTrail repo root if not next to `mcp-server/` |
-| `FORGETRAIL_TEMPLATE_DEFAULT_MODE` | `full` or `shell` — default when `getTemplate` omits `mode` (unset = `shell`) |
+| `FORGETRAIL_TEMPLATE_DEFAULT_MODE` | `full` or `shell`. Default when `getTemplate` omits `mode` (unset = `shell`) |
 | `FORGETRAIL_QUIET` | Set to `1` or `true` to hide the stderr startup banner (hints for Cursor / first prompts) |
+| `FORGETRAIL_MCP_TRANSPORT` | Set to `http` to start HTTP mode without `--http`. Unset or any other value keeps stdio |
+| `FORGETRAIL_MCP_HOST` | HTTP bind address. Default `127.0.0.1` |
+| `FORGETRAIL_MCP_PORT` | HTTP bind port. Default `8787` |
 
-On startup, the server prints a short **stderr** banner with agent prompt hints (client setup JSON is printed by **`pnpm run mcp:build`**). **Do not** log to stdout — MCP uses stdout only for JSON-RPC.
+On stdio startup, the server prints a short **stderr** banner with agent prompt hints (client setup JSON is printed by **`pnpm run mcp:build`**). **Do not** log to stdout in stdio mode: MCP uses stdout only for JSON-RPC.
 
 ## Configure in Cursor
 
@@ -131,6 +136,35 @@ Add to `claude_desktop_config.json` (on Windows: `%APPDATA%\Claude\claude_deskto
 claude mcp add forgetrail node Z:/workspace/forgetrail/mcp-server/dist/index.js
 ```
 
+## HTTP mode for TrueForge
+
+[TrueForge](https://trueforge.dev/mcp-servers) registers remote MCP servers by URL. It speaks Streamable HTTP first, then falls back to legacy SSE. Start ForgeTrail in HTTP mode on the same machine as TrueForge:
+
+```bash
+npx -y forgetrail-mcp --http
+```
+
+From a local clone, after `pnpm run build` in `mcp-server/`:
+
+```bash
+node dist/index.js --http
+# or: pnpm start:http
+```
+
+Defaults: bind **`127.0.0.1`**, port **`8787`**. Override with `--host` / `--port`, or `FORGETRAIL_MCP_HOST` / `FORGETRAIL_MCP_PORT`.
+
+In TrueForge, open **Settings → Connectors → Add MCP Server** and register:
+
+```text
+http://127.0.0.1:8787/mcp
+```
+
+Use that `/mcp` URL. TrueForge probes Streamable HTTP against the URL you enter. If you need the legacy SSE endpoint, register `http://127.0.0.1:8787/sse`.
+
+`npx -y forgetrail-mcp` and `pnpm dlx forgetrail-mcp` with no flags still start stdio, so existing Cursor and Claude configs stay valid.
+
+The HTTP listener binds to localhost by default. Local TrueForge has no login by default, and this server has no auth. Do not bind `0.0.0.0` unless you intend to expose the methodology tools on that network. A TrueForge instance that is not on this machine cannot reach `http://127.0.0.1:8787/mcp`. If TrueForge runs in Docker, `127.0.0.1` inside the container is not the host process.
+
 ## Custom ForgeTrail location
 
 If your ForgeTrail repo lives somewhere other than the parent of `mcp-server/`, set `FORGETRAIL_ROOT`:
@@ -158,9 +192,11 @@ Optional Catalyst Forge companions (FilePress, LocalSlip, LocalHelm, practice sk
 ## Development
 
 ```bash
-pnpm run dev    # runs via tsx (no build step)
-pnpm run build  # compiles to dist/
-pnpm start      # runs compiled version
+pnpm run dev        # runs via tsx on stdio (no build step)
+pnpm run build      # compiles to dist/
+pnpm start          # runs compiled stdio version
+pnpm start:http     # Streamable HTTP on 127.0.0.1:8787
+pnpm test           # stdio + HTTP transport checks
 ```
 
 ## Testing
@@ -169,7 +205,8 @@ pnpm start      # runs compiled version
 2. **CLI ping (no Cursor):** `pnpm run mcp:ping` or `forgetrail mcp ping` — spawns the server and calls the **`ping`** tool; expect JSON with `ok: true`, version, and `FORGETRAIL_ROOT`.
 3. **Full status:** `pnpm run mcp:status -- --ping` — static file checks, Cursor config review, and live ping.
 4. **In Cursor:** Open **MCP** settings, confirm **forgetrail** is green; use **agent/chat** with *“Call the ForgeTrail `ping` tool”*. If `ping` returns version + `FORGETRAIL_ROOT` + `WORKFLOW.md: readable`, the server and content paths are good.
-5. **MCP Inspector:** `pnpm run mcp:inspector` or `forgetrail mcp inspector` — browser UI to invoke **`ping`** without Cursor.
+5. **MCP Inspector:** `pnpm run mcp:inspector` or `forgetrail mcp inspector`: browser UI to invoke **`ping`** without Cursor.
+6. **Transport tests:** `pnpm test` in `mcp-server/`. Covers stdio JSON-RPC, HTTP Streamable HTTP, SSE fallback, localhost bind, and missing-content errors.
 
 ## Troubleshooting
 
@@ -181,5 +218,6 @@ pnpm start      # runs compiled version
 | **`ping` says `content missing`, or a tool says ForgeTrail content was not found** | Use `forgetrail-mcp` 0.4.2 or later, which installs `forgetrail` with it, or set **`FORGETRAIL_ROOT`** to a folder with `WORKFLOW.md` and `content/` (see [Custom ForgeTrail location](#custom-forgetrail-location)). Restart MCP afterward. |
 | **Server fails to start** | Run `pnpm install` and `pnpm run build` in `mcp-server/`; ensure **`args`** points at **`mcp-server/dist/index.js`** (not `src/`). |
 | **Strange JSON-RPC errors** | Anything that writes to **stdout** besides MCP JSON-RPC breaks the protocol. The server logs hints to **stderr** only; do not wrap `node` in a script that prints to stdout. |
+| **TrueForge cannot connect** | Start HTTP mode (`forgetrail-mcp --http`) and register `http://127.0.0.1:8787/mcp`. TrueForge on another machine, or in Docker, cannot reach a localhost-bound process on this host. |
 
 **Note:** Another MCP server showing **Errored** (e.g. `browsermcp`) does not mean ForgeTrail failed; fix or disable the broken server separately.
