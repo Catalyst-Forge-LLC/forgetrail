@@ -27,4 +27,4 @@ That matches ForgeTrail callouts: **Lesson learned**, **Example**, **Guidance**.
 ## Implementation
 
 - Logic: `mcp-server/src/templateStrip.ts`
-- Wired in: `getTemplate` in `mcp-server/src/index.ts`
+- Wired in: `getTemplate` in `mcp-server/src/createServer.ts`

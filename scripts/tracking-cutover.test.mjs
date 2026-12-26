@@ -243,7 +243,7 @@ test("session stop reminds only after work newer than the session record", () =>
 });
 
 test("kickoff names appledger init and does not require the tracking file", () => {
-  const kickoff = readFileSync(join(root, "mcp-server", "src", "index.ts"), "utf8");
+  const kickoff = readFileSync(join(root, "mcp-server", "src", "createServer.ts"), "utf8");
   assert.match(kickoff, /z\.union\(\[z\.string\(\), z\.number\(\)\]\)/);
   assert.match(kickoff, /appledger init/);
   assert.doesNotMatch(kickoff, /no separate init command/);

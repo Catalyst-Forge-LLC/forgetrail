@@ -19,6 +19,7 @@ After each run of **`prompts/propagate-to-forgetrail.md`**, append a row to the 
 
 | Date (ISO) | Summary |
 |------------|---------|
+| 2026-12-26 | **forgetrail-mcp HTTP transport:** optional Streamable HTTP (`--http`) so TrueForge can register a remote MCP URL. Stdio remains the default for Cursor and Claude. Listener binds to localhost unless host/port are set. Not published. |
 | 2026-12-04 | **Dashboard implementation lessons:** independent sub-feed availability, honest cohort uncertainty, exact pagination/stale-age limits and explicit aggregate projections for AI/agents. Extend existing operations and verification homes; local content only. |
 | 2026-12-03 | **EF production catch-up + Lite v2.3.0:** permission-aware operations, metric provenance, durable recovery, isolated billing and verified scheduling. Refresh source-specific propagation and release guidance; CLI 0.5.22 prepared, not published. |
 | 2026-10-06 | **npm release contracts + FORGETRAIL_LITE v2.2.4:** record the actual public package root, version/build/README sources and release path. Verify LocalHelm status/Publish against that target; generated packages behind private harnesses need verified support or an explicit manual release path. Packed changes require a new npm version; quiet rows, site Ship and personal installs do not establish registry freshness. Not published. |
@@ -68,6 +69,15 @@ After each run of **`prompts/propagate-to-forgetrail.md`**, append a row to the 
 ---
 
 ## Detail
+
+### 2026-12-26: forgetrail-mcp HTTP transport
+
+TrueForge registers MCP servers by URL over Streamable HTTP, with SSE as a legacy fallback. `forgetrail-mcp` previously spoke stdio only.
+
+- `mcp-server/src/index.ts` still defaults to stdio. `--http` or `FORGETRAIL_MCP_TRANSPORT=http` starts an HTTP listener.
+- Streamable HTTP is served at `/mcp`. Legacy SSE is served at `/sse` with POST `/messages`.
+- Default bind is `127.0.0.1:8787`. Host and port are configurable. Stdout stays reserved for JSON-RPC in stdio mode.
+- `mcp-server/README.md` documents the TrueForge URL `http://127.0.0.1:8787/mcp`. A TrueForge instance on another machine cannot reach that localhost URL.
 
 ### 2026-10-06: npm package layouts and LocalHelm
 

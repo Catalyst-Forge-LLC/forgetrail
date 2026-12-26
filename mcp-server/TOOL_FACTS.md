@@ -10,7 +10,7 @@ homepage: https://forgetrail.dev
 repository: https://github.com/Catalyst-Forge-LLC/forgetrail
 runtime:
   execution: local-process
-  transport: stdio
+  transport: stdio (default); optional Streamable HTTP
 credentials:
   required: []
 egress:
@@ -301,7 +301,7 @@ This file is bound to server version 0.4.3. Tool names are unchanged from 0.4.0.
 | | |
 |---|---|
 | Execution | local-process |
-| Transport | stdio |
+| Transport | stdio by default; optional Streamable HTTP (`--http`) for remote clients such as TrueForge |
 
 ## Credentials
 
